@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>花密 Flower Password - 使用说明</title>
+  <link rel="icon" href="intro1.png" type="image/svg+xml">
+  <link rel="stylesheet" href="intro.css">
+  <template id="legacy-intro-style">
+    :root {
+      color-scheme: light dark;
+      --bg: #0f172a;
+      --bg-elev: rgba(15, 23, 42, 0.78);
+      --bg-soft: rgba(15, 23, 42, 0.55);
+      --line: rgba(148, 163, 184, 0.18);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #f59e0b;
+      --shadow: 0 24px 80px rgba(2, 6, 23, 0.5);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.15), transparent 26%),
+        linear-gradient(180deg, #050816 0%, #111827 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.4;
+    }
+
+    .page {
+      width: min(980px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+      position: relative;
+    }
+
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .hero {
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      width: fit-content;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: #bae6fd;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      font: inherit;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #e2e8f0;
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    .button.primary {
+      color: #082f49;
+      background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+      border: 0;
+      font-weight: 700;
+    }
+
+    .grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px;
+      border-radius: 22px;
+      background: var(--bg-soft);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .card ul,
+    .card ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .tips {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tip {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(2, 6, 23, 0.24);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .tip strong {
+      display: block;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+
+    .footer {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .footer a {
+      color: #bae6fd;
+      text-decoration: none;
+    }
+
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 20px;
+      }
+    }
+  </template>
+</head>
+<body>
+  <main class="page">
+    <section class="panel hero">
+      <div class="eyebrow">Flower Password / 花密</div>
+      <h1>记住一个主密码，派生出每个网站的专属密码。</h1>
+      <p class="subtitle">
+        这个页面保留了原始花密的核心规则：输入一个记忆密码和一个区分代号，系统会稳定生成可复现的强密码。
+      </p>
+      <p class="subtitle">
+        这里单独解释花密网页端怎么工作、每种输出代表什么，以及普通码和特殊字符码该怎么理解。
+        主生成器保留在 <a href="index.html" style="color:#bae6fd;text-decoration:none;">index.html</a>。
+      </p>
+      <div class="actions">
+        <a class="button primary" href="index.html">返回主页面</a>
+        <a class="button" href="index.html#historyList">查看历史区</a>
+        <button class="button" id="themeToggleBtn" type="button">白天模式</button>
+        <span class="theme-status" id="themeStatus">当前主题：暗夜模式</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>页面做什么</h2>
+        <p>
+          你输入一个长期记住的主密码，再输入一个区分代号，页面会用固定算法派生出对应密码。
+          同一组输入，输出永远一致。
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>输出类型</h2>
+        <ul>
+          <li>16 位码：兼容性最好，默认是普通码，开关可切换到特殊字符码。</li>
+          <li>8 位码：普通码为大小写字母和数字，开启特殊码会插入符号。</li>
+          <li>6 位码：纯数字，适合银行、支付等场景。</li>
+          <li>4 位码：纯数字，适合极短 PIN。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>普通码与特殊码</h2>
+        <div class="tips">
+          <div class="tip">
+            <strong>16 位普通码</strong>
+            <span>由大写字母、数字、小写字母组成，更通用。</span>
+          </div>
+          <div class="tip">
+            <strong>16 位特殊码</strong>
+            <span>在普通码基础上引入英文特殊字符，适合允许符号的系统。</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>使用建议</h2>
+        <ol>
+          <li>主密码尽量长，最好包含大小写、数字和符号。</li>
+          <li>区分代号尽量固定，比如网站名或业务名。</li>
+          <li>把不同场景映射到不同输出类型，减少重复使用同一种长度。</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="card full-span">
+        <h2>校验样例</h2>
+        <p>
+          下面是用于验证算法稳定性的固定样例。只要输入不变，输出必须完全一致。
+        </p>
+        <div class="sample-grid">
+          <div class="sample">
+          <div class="sample-row">
+            <span class="sample-key">开关组合</span>
+            <span class="code-inline">8 关 · 16 关（普通模式）</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">主密码</span>
+            <span class="code-inline">Flower@2026</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">区分代号</span>
+            <span class="code-inline">bank</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">16 位</span>
+            <span class="code-inline">F630A4Afc1D510C3</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">8 位</span>
+            <span class="code-inline">rWvnuAHA</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">6 位</span>
+            <span class="code-inline">569983</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">4 位</span>
+            <span class="code-inline">5894</span>
+          </div>
+          </div>
+          <div class="sample">
+          <div class="sample-row">
+            <span class="sample-key">开关组合</span>
+            <span class="code-inline">8 开 · 16 关</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">主密码</span>
+            <span class="code-inline">Flower@2026</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">区分代号</span>
+            <span class="code-inline">bank</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">16 位</span>
+            <span class="code-inline">F630A4Afc1D510C3</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">8 位</span>
+            <span class="code-inline">r[v*u!H!</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">6 位</span>
+            <span class="code-inline">569983</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">4 位</span>
+            <span class="code-inline">5894</span>
+          </div>
+          </div>
+          <div class="sample">
+          <div class="sample-row">
+            <span class="sample-key">开关组合</span>
+            <span class="code-inline">8 关 · 16 开</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">主密码</span>
+            <span class="code-inline">Flower@2026</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">区分代号</span>
+            <span class="code-inline">bank</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">16 位</span>
+            <span class="code-inline">F&30+4A,c1/51!C3</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">8 位</span>
+            <span class="code-inline">rWvnuAHA</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">6 位</span>
+            <span class="code-inline">569983</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">4 位</span>
+            <span class="code-inline">5894</span>
+          </div>
+          </div>
+          <div class="sample">
+          <div class="sample-row">
+            <span class="sample-key">开关组合</span>
+            <span class="code-inline">8 开 · 16 开</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">主密码</span>
+            <span class="code-inline">Flower@2026</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">区分代号</span>
+            <span class="code-inline">bank</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">16 位</span>
+            <span class="code-inline">F&30+4A,c1/51!C3</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">8 位</span>
+            <span class="code-inline">r[v*u!H!</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">6 位</span>
+            <span class="code-inline">569983</span>
+          </div>
+          <div class="sample-row">
+            <span class="sample-key">4 位</span>
+            <span class="code-inline">5894</span>
+          </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card full-span">
+        <h2>开关组合说明</h2>
+        <ul class="switch-list">
+          <li>8 位与 16 位都开启：两组输出都会插入符号（特殊码）。</li>
+          <li>只开启 8 位：8 位输出为特殊码，16 位仍是普通码。</li>
+          <li>只开启 16 位：16 位输出为特殊码，8 位仍是普通码。</li>
+          <li>都未开启：8 位与 16 位均为普通码。</li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="footer">
+      如果要继续调整规则，可以直接回到主页面修改生成器。
+    </p>
+  </main>
+  <script src="intro.js"></script>
+</body>
+</html>

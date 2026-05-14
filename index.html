@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>密码生成工具</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <aside class="panel generator">
+        <div class="generator-head">
+          <div>
+            <h2>密码生成器</h2>
+            <p>输入内容后会实时生成 16 位普通/特殊码、8 位普通/特殊码码，以及 4、6 位纯数字码。</p>
+          </div>
+          <div class="generator-tools">
+            <div class="badge">纯前端 · 响应式 · 无外链依赖</div>
+            <div class="generator-actions">
+              <a class="secondary" href="intro.html" target="_blank" rel="noreferrer">说明页</a>
+              <button class="secondary" id="themeToggleBtn" type="button">白天模式</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form">
+          <div class="field">
+            <label for="password">记忆密码</label>
+            <input id="password" type="password" autocomplete="off" maxlength="64" placeholder="输入你要长期记住的主密码">
+            <div class="strength" aria-live="polite">
+              <div class="strength-head">
+                <span>密码强度</span>
+                <span id="strengthLabel">未输入</span>
+              </div>
+              <div class="meter" aria-hidden="true"><div class="meter-fill" id="strengthBar"></div></div>
+              <div class="strength-text" id="strengthHint">输入主密码后会根据长度、大小写、数字和符号综合判断。</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="key">区分代号</label>
+            <input id="key" type="text" autocomplete="off" maxlength="64" placeholder="例如 taobao、github、bank">
+          </div>
+
+          <div class="actions">
+            <button class="primary" id="generateBtn" type="button">生成密码</button>
+            <button class="secondary" id="copy16Btn" type="button">复制 16 位码</button>
+            <button class="secondary" id="copy8Btn" type="button">复制 8 位码</button>
+            <button class="secondary" id="copy6Btn" type="button">复制 6 位码</button>
+            <button class="secondary" id="copy4Btn" type="button">复制 4 位码</button>
+            <button class="tertiary" id="clearBtn" type="button">清空</button>
+          </div>
+
+          <div class="toggle-group">
+            <label class="toggle-row" id="special16ToggleRow" for="special16Toggle">
+              <input id="special16Toggle" type="checkbox">
+              <span>
+                <strong id="special16ModeTitle">16 位普通码</strong>
+                <small id="special16ModeHint">大写字母、数字、小写字母</small>
+              </span>
+            </label>
+            <label class="toggle-row" id="special8ToggleRow" for="special8Toggle">
+              <input id="special8Toggle" type="checkbox">
+              <span>
+                <strong id="special8ModeTitle">8 位普通码</strong>
+                <small id="special8ModeHint">大写字母、小写字母、数字</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="results">
+          <section class="result-card">
+            <div class="result-top">
+              <h3 id="code16Title">16 位普通码</h3>
+              <span>适合通用长密码</span>
+            </div>
+            <div class="code empty" id="code16">等待输入</div>
+            <div class="result-actions">
+              <button class="secondary" id="select16Btn" type="button">选中 16 位码</button>
+            </div>
+            <p class="result-hint">规则：大小写字母 + 数字混合；开启特殊码会插入符号。</p>
+          </section>
+
+          <section class="result-card">
+            <div class="result-top">
+              <h3 id="code8Title">8 位普通码</h3>
+              <span>适合通用短密码</span>
+            </div>
+            <div class="code empty" id="code8">等待输入</div>
+            <div class="result-actions">
+              <button class="secondary" id="select8Btn" type="button">选中 8 位码</button>
+            </div>
+            <p class="result-hint">规则：大小写字母 + 数字混合；开启特殊码会插入符号。</p>
+          </section>
+
+          <section class="result-card">
+            <div class="result-top">
+              <h3>6 位纯数字</h3>
+              <span>适合银行与支付场景</span>
+            </div>
+            <div class="code empty" id="code6">等待输入</div>
+            <div class="result-actions">
+              <button class="secondary" id="select6Btn" type="button">选中 6 位码</button>
+            </div>
+          </section>
+
+          <section class="result-card">
+            <div class="result-top">
+              <h3>4 位纯数字</h3>
+              <span>适合极短 PIN</span>
+            </div>
+            <div class="code empty" id="code4">等待输入</div>
+            <div class="result-actions">
+              <button class="secondary" id="select4Btn" type="button">选中 4 位码</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="history">
+          <div class="history-head">
+            <h3>最近生成历史</h3>
+            <div class="history-nav">
+              <button class="secondary" id="historyPrevBtn" type="button">上一页</button>
+              <span class="history-page-label" id="historyPageLabel">1 / 1</span>
+              <button class="secondary" id="historyNextBtn" type="button">下一页</button>
+              <button class="secondary" id="clearHistoryBtn" type="button">清空历史</button>
+            </div>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+
+        <div class="status" id="status" aria-live="polite"></div>
+      </aside>
+    </section>
+  </main>
+  <script src="flower-password-core.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
